@@ -48,6 +48,10 @@ export const metadata = {
     description: "Load parsing & income tracking for U.S. truckers. 30 days free, no credit card required.",
   },
   icons: { icon: "/favicon.svg", apple: "/favicon.svg" },
+  // Safari on iPhone and iPad pins its own banner at the top of every page:
+  // "Get" opens the App Store page, "Open" once the app is installed. Other
+  // browsers ignore the tag. Same id as APP_STORE_URL (src/lib/translations.js).
+  itunes: { appId: "6798843515" },
 };
 
 // Structured data (JSON-LD) - helps Google render a rich result and understand
