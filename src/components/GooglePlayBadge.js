@@ -15,13 +15,15 @@ const BADGE = {
   es: "/badges/google-play-es.png",
   ru: "/badges/google-play-ru.png",
 };
+// Pixel size of each file: lets the browser reserve the badge's box before it loads.
+const SIZE = { en: [564, 168], tr: [646, 192], es: [646, 192], ru: [646, 192] };
 
 // Until the app is public on Google Play, GOOGLE_PLAY_URL stays null and the
 // badge is shown without a link. Setting the URL turns it into a link.
 export default function GooglePlayBadge({ location, className = "" }) {
   const { lang, t } = useI18n();
   /* eslint-disable-next-line @next/next/no-img-element */
-  const img = <img src={BADGE[lang] || BADGE.en} alt={t("googlePlay.alt")} className="h-12 w-auto sm:h-[52px]" />;
+  const img = <img src={BADGE[lang] || BADGE.en} width={(SIZE[lang] || SIZE.en)[0]} height={(SIZE[lang] || SIZE.en)[1]} alt={t("googlePlay.alt")} className="h-12 w-auto sm:h-[52px]" />;
 
   if (!GOOGLE_PLAY_URL) {
     return <span className={`inline-block ${className}`}>{img}</span>;

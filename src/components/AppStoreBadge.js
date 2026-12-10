@@ -20,6 +20,10 @@ const BADGE = {
   ru: "/badges/app-store-ru-ru.svg",
 };
 
+// Intrinsic size of each file, so the browser reserves the right box before
+// the badge loads (CSS still sets the height; the width follows the ratio).
+const SIZE = { en: [120, 40], tr: [151, 40], es: [120, 40], ru: [120, 40] };
+
 export default function AppStoreBadge({ location, className = "" }) {
   const { lang, t } = useI18n();
 
@@ -36,6 +40,8 @@ export default function AppStoreBadge({ location, className = "" }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={BADGE[lang] || BADGE.en}
+        width={(SIZE[lang] || SIZE.en)[0]}
+        height={(SIZE[lang] || SIZE.en)[1]}
         alt={t("appStore.alt")}
         className="h-12 w-auto sm:h-[52px]"
       />
