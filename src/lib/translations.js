@@ -120,7 +120,7 @@ export const translations = {
     meta: {
       title: "LoadZeta - Know Your Loads. Track Your Earnings.",
       description:
-        "Load parsing & income tracking built for U.S. truckers. Parse loads in seconds, calculate loaded & deadhead miles, and control your income - 30 days free, no card.",
+        "Load parsing and income tracking for U.S. truckers. Parse loads in seconds, track loaded and deadhead miles, and know your real pay. 30 days free, no card.",
     },
     faq: {
       heading: "Frequently asked questions",
@@ -404,7 +404,7 @@ export const translations = {
     meta: {
       title: "LoadZeta - Yüklerini Bil. Kazancını Takip Et.",
       description:
-        "ABD'li kamyoncular için yük ayrıştırma ve gelir takibi. Yükleri saniyeler içinde ayrıştır, dolu ve boş milleri hesapla, gelirini kontrol et - 30 gün ücretsiz, kart gerekmez.",
+        "ABD'li kamyoncular için yük ayrıştırma ve gelir takibi. Yükleri saniyeler içinde ayrıştır, dolu ve boş milleri hesapla. 30 gün ücretsiz, kart gerekmez.",
     },
     faq: {
       heading: "Sık sorulan sorular",
@@ -688,7 +688,7 @@ export const translations = {
     meta: {
       title: "LoadZeta - Conoce tus cargas. Controla tus ingresos.",
       description:
-        "Procesamiento de cargas y control de ingresos para camioneros de EE. UU. Procesa cargas en segundos, calcula millas cargadas y vacías y controla tu dinero - 30 días gratis, sin tarjeta.",
+        "Cargas y control de ingresos para camioneros de EE. UU. Procesa cargas en segundos y calcula millas cargadas y vacías. 30 días gratis, sin tarjeta.",
     },
     faq: {
       heading: "Preguntas frecuentes",
@@ -972,7 +972,7 @@ export const translations = {
     meta: {
       title: "LoadZeta - Знай свои грузы. Считай свой доход.",
       description:
-        "Разбор грузов и учёт дохода для дальнобойщиков США. Разбирайте грузы за секунды, считайте гружёные и порожние мили и держите деньги под контролем - 30 дней бесплатно, без карты.",
+        "Разбор грузов и учёт дохода для дальнобойщиков США. Разбирайте грузы за секунды и считайте гружёные и порожние мили. 30 дней бесплатно, без карты.",
     },
     faq: {
       heading: "Частые вопросы",

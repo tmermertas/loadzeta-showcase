@@ -15,7 +15,7 @@ export const metadata = {
   metadataBase: new URL("https://loadzeta.com"),
   title: "LoadZeta - Know Your Loads. Track Your Earnings.",
   description:
-    "Load parsing & income tracking built for U.S. truckers. Parse loads in seconds, calculate loaded & deadhead miles, and control your income - company driver or owner-operator. 30 days free, no card.",
+    "Load parsing and income tracking for U.S. truckers. Parse loads in seconds, track loaded and deadhead miles, and know your real pay. 30 days free, no card.",
   keywords: ["trucking app", "load tracking", "owner operator", "company driver", "CPM calculator", "trucker income", "settlement", "deadhead miles", "rate confirmation parser", "trucker bookkeeping"],
   applicationName: "LoadZeta",
   authors: [{ name: "Load Zeta" }],
