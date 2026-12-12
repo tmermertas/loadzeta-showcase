@@ -61,7 +61,7 @@ const jsonLd = {
   "@type": "SoftwareApplication",
   name: "LoadZeta",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, iOS",
+  operatingSystem: "Web, iOS, Android",
   description:
     "Load parsing and income tracking for U.S. truck drivers - company drivers and owner-operators.",
   url: "https://loadzeta.com",
