@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+import { useInView } from "framer-motion";
 import { FadeIn, Stagger, StaggerItem } from "./motion";
 import { Phone } from "./Device";
 import { useI18n } from "../lib/providers";
@@ -27,9 +29,12 @@ const CROP = {
 
 export default function Native() {
   const { t } = useI18n();
+  // Load the captures only when the section is near the screen (see Showcase).
+  const ref = useRef(null);
+  const near = useInView(ref, { once: true, margin: "600px 0px" });
 
   return (
-    <section id="iphone" className="pb-20 sm:pb-28">
+    <section id="iphone" ref={ref} className="pb-20 sm:pb-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <FadeIn className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">{t("native.heading")}</h2>
@@ -57,7 +62,7 @@ export default function Native() {
                   style={{ WebkitMaskImage: CROP[c.crop].mask, maskImage: CROP[c.crop].mask }}
                 >
                   <Phone
-                    src={c.img}
+                    src={near ? c.img : null}
                     alt={`${t(`native.items.${c.key}.title1`)} ${t(`native.items.${c.key}.title2`)}`}
                     sizes="260px"
                     className={`absolute left-1/2 w-[250px] -translate-x-1/2 ${CROP[c.crop].pos}`}

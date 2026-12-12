@@ -119,11 +119,12 @@ export default function Nav({ overStage = true }) {
             <div className="relative" ref={langRef}>
               <button
                 onClick={() => setLangOpen((v) => !v)}
-                aria-label="Language"
                 aria-expanded={langOpen}
                 className={`flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold sm:px-3 ${control}`}
               >
-                <Globe size={16} />
+                <Globe size={16} aria-hidden="true" />
+                {/* Accessible name "Language: EN" keeps the visible text in it (label-in-name). */}
+                <span className="sr-only">Language: </span>
                 <span className="uppercase">{lang}</span>
               </button>
               <AnimatePresence>

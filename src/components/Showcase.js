@@ -44,6 +44,9 @@ export default function Showcase() {
   const [paused, setPaused] = useState(false);
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { amount: 0.3 });
+  // The six captures (~180 KB) only start downloading once the section is near the screen, so they
+  // don't compete with the hero on a phone's first load (Chrome's own lazy-loading starts them at once).
+  const near = useInView(sectionRef, { once: true, margin: "600px 0px" });
   const reduced = useReducedMotion();
   const auto = !paused && inView && !reduced;
 
@@ -178,7 +181,7 @@ export default function Showcase() {
                       so a tap never waits on an image request. */}
                   <Phone>
                     <div className="aspect-[1206/2622]" />
-                    {SCREENS.map((s, i) => (
+                    {near && SCREENS.map((s, i) => (
                       <Image
                         key={s.key}
                         src={s.img}
