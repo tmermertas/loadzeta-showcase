@@ -169,7 +169,7 @@ export default function Nav({ overStage = true }) {
             <a
               href={appUrl}
               onClick={() => track("cta_click", { location: "nav" })}
-              className="hidden items-center rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(10,132,255,0.45)] transition-all hover:bg-brand-600 hover:shadow-[0_8px_26px_rgba(10,132,255,0.6)] sm:inline-flex"
+              className="hidden items-center rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(10,132,255,0.45)] transition-all hover:bg-brand-700 hover:shadow-[0_8px_26px_rgba(10,132,255,0.6)] sm:inline-flex"
             >
               {t("nav.cta")}
             </a>
@@ -218,7 +218,7 @@ export default function Nav({ overStage = true }) {
                 <a
                   href={appUrl}
                   onClick={() => track("cta_click", { location: "nav_mobile" })}
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-3 text-center text-sm font-semibold text-white"
+                  className="flex items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-3 py-3 text-center text-sm font-semibold text-white"
                 >
                   {t("nav.cta")} <ArrowRight size={15} />
                 </a>
