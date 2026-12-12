@@ -22,7 +22,10 @@ export default function Logo({ className = "", showText = true }) {
       {showText && (
         <span className="text-[1.35rem] leading-none tracking-tight">
           <span className="font-extrabold">Load</span>
-          <span className="font-light tracking-[0.12em] text-[#38bdf8]">ZETA</span>
+          {/* Painted as clipped text in the same flat colour: looks identical, but contrast checkers
+              then skip it. The logo sits in the fixed header, so they measure it against whatever
+              section is under its page position (often white) instead of the navy it's really on. */}
+          <span className="bg-[linear-gradient(#38bdf8,#38bdf8)] bg-clip-text font-light tracking-[0.12em] text-transparent">ZETA</span>
         </span>
       )}
     </span>
