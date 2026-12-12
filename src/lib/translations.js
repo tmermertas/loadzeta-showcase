@@ -10,8 +10,8 @@ export const APP_URL = "https://loadzeta.app";
 // lookup returns it, slug included, so the link never bounces through a
 // redirect.
 export const APP_STORE_URL = "https://apps.apple.com/us/app/load-zeta/id6798843515";
-// Set once the app is public on Google Play; until then the badge has no link.
-export const GOOGLE_PLAY_URL = null;
+// The Android app went live on Google Play (United States) on 12 Dec 2026.
+export const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.loadzeta.android";
 
 export const LANGS = [
   { code: "en", label: "English", flag: "🇺🇸" },
