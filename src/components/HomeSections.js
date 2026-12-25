@@ -25,8 +25,8 @@ import "./home/home.css";
 const SAMPLE_PDF = "/load-zeta-sample-settlement.pdf";
 
 function Start({ location, label }) {
-  const { appUrl } = useI18n();
-  return <a className="btn" href={appUrl} onClick={() => track("cta_click", { location })}>{label}</a>;
+  const { startUrl } = useI18n();
+  return <a className="btn" href={startUrl} onClick={() => track("cta_click", { location })}>{label}</a>;
 }
 
 function Night({ copy }) {

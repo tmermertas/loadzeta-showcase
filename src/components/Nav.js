@@ -16,7 +16,7 @@ const TOOL_PATHS = ["/tools", ...TOOLS.map((x) => x.href)];
 // The glass bar at the top of every page. Below 1000px the links, the language
 // and the theme move into the menu.
 export default function Nav() {
-  const { t, theme, toggleTheme, lang, setLang, langs, mounted, appUrl } = useI18n();
+  const { t, theme, toggleTheme, lang, setLang, langs, mounted, appUrl, startUrl, loginUrl, onPhone } = useI18n();
   const c = (homeCopy[lang] || homeCopy.en).nav;
   const [open, setOpen] = useState(false);
   const root = useRef(null);
@@ -64,9 +64,9 @@ export default function Nav() {
         <div className="wide">
           {language}
           {themeButton}
-          <a href={appUrl} onClick={() => track("login_click", { location: "nav" })}>{c.login}</a>
+          <a href={loginUrl} onClick={() => track("login_click", { location: "nav" })}>{c.login}</a>
         </div>
-        <a className="btn sm" data-lang={lang} href={appUrl} onClick={() => track("cta_click", { location: "nav" })}>{c.start}</a>
+        <a className="btn sm" data-lang={lang} href={startUrl} onClick={() => track("cta_click", { location: "nav" })}>{c.start}</a>
         <button type="button" className="round menu" aria-label={c.menu} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -74,7 +74,8 @@ export default function Nav() {
       {open && (
         <nav className="drop" aria-label={c.menu}>
           {items}
-          <a href={appUrl} onClick={() => track("login_click", { location: "nav_mobile" })}>{c.login}</a>
+          <a href={loginUrl} onClick={() => track("login_click", { location: "nav_mobile" })}>{c.login}</a>
+          {onPhone && <a href={appUrl} onClick={() => track("web_version_click")}>{c.web}</a>}
           <div className="set">{language}{themeButton}</div>
         </nav>
       )}

@@ -5,7 +5,7 @@
 // the screenshots and the sample PDF show.
 export const homeCopy = {
   en: {
-    nav: { how: "How it works", tools: "Free tools", guides: "Guides", pricing: "Pricing", questions: "Questions", login: "Log in", start: "Start free", menu: "Menu", theme: "Switch light or dark" },
+    nav: { how: "How it works", tools: "Free tools", guides: "Guides", pricing: "Pricing", questions: "Questions", login: "Log in", web: "Use the web version", start: "Start free", menu: "Menu", theme: "Switch light or dark" },
     start: "Start 30 days free",
     hero: {
       title: "Know what every load really pays you.",
@@ -76,7 +76,7 @@ export const homeCopy = {
   },
 
   tr: {
-    nav: { how: "Nasıl çalışır", tools: "Ücretsiz araçlar", guides: "Rehberler", pricing: "Fiyat", questions: "Sorular", login: "Giriş", start: "Ücretsiz başla", menu: "Menü", theme: "Açık veya koyu görünüm" },
+    nav: { how: "Nasıl çalışır", tools: "Ücretsiz araçlar", guides: "Rehberler", pricing: "Fiyat", questions: "Sorular", login: "Giriş", web: "Web sürümünü kullan", start: "Ücretsiz başla", menu: "Menü", theme: "Açık veya koyu görünüm" },
     start: "30 gün ücretsiz başla",
     hero: {
       title: "Her yükten eline ne geçtiğini bil.",
@@ -147,7 +147,7 @@ export const homeCopy = {
   },
 
   es: {
-    nav: { how: "Cómo funciona", tools: "Herramientas gratis", guides: "Guías", pricing: "Precio", questions: "Preguntas", login: "Entrar", start: "Empieza gratis", menu: "Menú", theme: "Cambiar entre claro y oscuro" },
+    nav: { how: "Cómo funciona", tools: "Herramientas gratis", guides: "Guías", pricing: "Precio", questions: "Preguntas", login: "Entrar", web: "Usar la versión web", start: "Empieza gratis", menu: "Menú", theme: "Cambiar entre claro y oscuro" },
     start: "Empieza 30 días gratis",
     hero: {
       title: "Sabe lo que cada carga te paga de verdad.",
@@ -218,7 +218,7 @@ export const homeCopy = {
   },
 
   ru: {
-    nav: { how: "Как это работает", tools: "Калькуляторы", guides: "Статьи", pricing: "Цена", questions: "Вопросы", login: "Войти", start: "Начать бесплатно", menu: "Меню", theme: "Светлая или тёмная тема" },
+    nav: { how: "Как это работает", tools: "Калькуляторы", guides: "Статьи", pricing: "Цена", questions: "Вопросы", login: "Войти", web: "Открыть веб-версию", start: "Начать бесплатно", menu: "Меню", theme: "Светлая или тёмная тема" },
     start: "30 дней бесплатно",
     hero: {
       title: "Знайте, сколько вам приносит каждый груз.",

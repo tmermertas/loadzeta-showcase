@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { track } from "@vercel/analytics";
-import { translations, LANGS, APP_URL } from "./translations";
+import { translations, LANGS, APP_URL, APP_STORE_URL, GOOGLE_PLAY_URL } from "./translations";
 import { localePath, splitLangPath, isLocalizedRoute } from "./locale";
 
 const Ctx = createContext(null);
@@ -26,6 +26,15 @@ function detectLang() {
   return translations[nav] ? nav : "en";
 }
 
+// The store for this device, or null on a computer. iPadOS Safari calls itself
+// a Mac; the touch points tell it apart.
+function detectStore() {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return APP_STORE_URL;
+  if (/Android/.test(ua)) return GOOGLE_PLAY_URL;
+  return null;
+}
+
 export function Providers({ children }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -35,6 +44,7 @@ export function Providers({ children }) {
   const [theme, setThemeState] = useState("light");
   const [mounted, setMounted] = useState(false);
   const [refCode, setRefCode] = useState(null);
+  const [storeUrl, setStoreUrl] = useState(null);
 
   useEffect(() => {
     if (pathLang) {
@@ -53,6 +63,7 @@ export function Providers({ children }) {
       if (fromUrl) localStorage.setItem("lz_ref", fromUrl);
       setRefCode(fromUrl || localStorage.getItem("lz_ref"));
     } catch {}
+    setStoreUrl(detectStore());
     setMounted(true);
   }, [pathLang]);
 
@@ -92,7 +103,7 @@ export function Providers({ children }) {
     [lang]
   );
 
-  // All app CTAs go through this so the visitor's context survives the
+  // Every link to the web app goes through this so the visitor's context survives the
   // .com → .app hop (different origins, no shared storage): referral code,
   // current language, and current theme. The app reads these at startup.
   const appUrl = (() => {
@@ -103,8 +114,14 @@ export function Providers({ children }) {
     return `${APP_URL}/?${params.toString()}`;
   })();
 
+  // Phones and tablets go to the app's store page, which shows "Open" when the
+  // app is installed. An invited visitor signs up on the web: the stores drop
+  // the referral code, and the friend would lose the reward.
+  const loginUrl = storeUrl || appUrl;
+  const startUrl = refCode ? appUrl : loginUrl;
+
   return (
-    <Ctx.Provider value={{ lang, setLang, theme, toggleTheme, t, mounted, langs: LANGS, appUrl }}>
+    <Ctx.Provider value={{ lang, setLang, theme, toggleTheme, t, mounted, langs: LANGS, appUrl, startUrl, loginUrl, onPhone: !!storeUrl }}>
       {children}
     </Ctx.Provider>
   );
