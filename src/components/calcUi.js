@@ -39,7 +39,7 @@ export function Choice({ label, value, onChange, options }) {
             type="button"
             onClick={() => onChange(o.value)}
             aria-pressed={value === o.value}
-            className={`rounded-lg px-2 py-2 text-sm font-bold transition-colors ${value === o.value ? "bg-brand text-white shadow-sm" : "text-[var(--text-muted)] hover:text-[var(--text)]"}`}
+            className={`min-h-10 rounded-lg px-2 py-2 text-sm font-bold transition-colors ${value === o.value ? "bg-brand text-white shadow-sm" : "text-[var(--text-muted)] hover:text-[var(--text)]"}`}
           >
             {o.label}
           </button>
@@ -51,8 +51,8 @@ export function Choice({ label, value, onChange, options }) {
 
 export function SectionLabel({ icon: Icon, children }) {
   return (
-    <div className="mb-3 mt-7 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)] first:mt-0">
-      {Icon && <Icon size={14} className="text-brand" />} {children}
+    <div className="mb-3 mt-7 flex items-center gap-2 text-[15px] font-semibold text-[var(--text-muted)] first:mt-0">
+      {Icon && <Icon size={14} className="text-[var(--link)]" />} {children}
     </div>
   );
 }
