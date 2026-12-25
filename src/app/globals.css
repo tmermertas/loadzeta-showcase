@@ -5,34 +5,56 @@
 
 /* Brand + design tokens, aligned with the loadzeta.app product. */
 @theme {
-  --color-brand: #0a84ff;
-  --color-brand-600: #0071e3;
-  --color-brand-700: #0062c4;
+  --color-brand: #0062cc;
+  --color-brand-600: #0052ad;
+  --color-brand-700: #00468f;
   --color-success: #30d158;
 
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --radius-4xl: 2rem;
   --radius-5xl: 2.5rem;
 }
 
 :root {
-  --bg: #ffffff;
-  --bg-subtle: #f5f7fb;
+  --bg: #eceef2;
+  --bg-subtle: #f4f6f9;
   --card: #ffffff;
-  --card-border: rgba(0, 0, 0, 0.07);
-  --text: #0b0b0f;
-  --text-muted: #5a5a72;
+  --card-border: #dde2ea;
+  --line: #c6cdd8;
+  --text: #0f172a;
+  --text-muted: #4b5768;
+  --link: #0059b8;
+  --good: #14672b;
+  --tint: #d7dde7;
+  --seg: #e1e5ec;
+  --seg-ink: #3b4656;
+  --dot-off: #aeb8c6;
+  --us: #edf4fc;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --zeta: #0369a1;
 }
 
-/* Dark follows the App Store pages: deep navy, not neutral black. */
+/* Dark is the app's own dark theme: near black, with raised panels. */
 .dark {
-  --bg: #070b16;
-  --bg-subtle: #0a1020;
-  --card: rgba(255, 255, 255, 0.035);
-  --card-border: rgba(255, 255, 255, 0.09);
+  --bg: #0a0c12;
+  --bg-subtle: #1d222c;
+  --card: #151922;
+  --card-border: #2a303c;
+  --line: #333b49;
   --text: #f5f5f7;
-  --text-muted: #a3a8b8;
+  --text-muted: #a8b0bf;
+  --link: #6cb2ff;
+  --good: #4cd97b;
+  --tint: #1a202c;
+  --seg: #1d222c;
+  --seg-ink: #c5cbd6;
+  --dot-off: #3e4757;
+  --us: #17253a;
+  --glass: rgba(29, 34, 44, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --zeta: #38bdf8;
   color-scheme: dark;
 }
 
@@ -42,6 +64,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -52,113 +75,105 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* The "stage": the navy backdrop of the App Store screenshots. Always dark,
-   in both themes - the app's light screens need a dark surface to sit on, and
-   it makes the site and the store page read as one product. */
+/* The dark panel: calculator results, closing calls to action, the footer.
+   Dark in both themes. */
 .stage {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   color: #fff;
-  background: radial-gradient(120% 90% at 50% -15%, #1a2748 0%, #0f172a 45%, #0a1020 100%);
-  --stage-muted: rgba(235, 235, 245, 0.72);
-  --stage-line: rgba(255, 255, 255, 0.1);
+  background: #0f172a;
+  --stage-muted: #a8b3c4;
+  --stage-line: #2b3850;
 }
-/* A faint grid, masked to fade out - texture without noise. */
-.stage-grid::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(70% 60% at 50% 0%, #000 0%, transparent 75%);
-  pointer-events: none;
-}
-/* A soft light behind a stage. Drawn as a radial fade (a mask over the
-   element's own colour) rather than filter: blur(90px): on real iPhones Safari
-   sometimes composited text animating over a blurred layer as dark boxes
-   behind each line. The scale stands in for the blur's spread past the edge. */
-.glow {
-  position: absolute;
-  z-index: -1;
-  border-radius: 9999px;
-  pointer-events: none;
-  scale: 1.45;
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
-}
-/* Glass chip on a stage. */
-.chip {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.07);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-/* Slow vertical drift for the hero phones. */
-@keyframes drift {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-/* Entrance for the inner-page heroes: CSS only, so the heading never waits on
-   hydration to become visible. */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-/* backwards, not both: once the entrance ends nothing stays on the element, so
-   Safari can drop its compositing layer instead of keeping it for good. */
-.rise { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-.rise-1 { animation-delay: 0.08s; }
-.rise-2 { animation-delay: 0.16s; }
-.rise-3 { animation-delay: 0.24s; }
-.drift { animation: drift 7s ease-in-out infinite; }
-.drift-slow { animation: drift 9s ease-in-out -3s infinite; }
+.dark .stage { box-shadow: 0 0 0 1px var(--card-border); }
+.chip { background: #1e2a42; }
 
-/* Animated gradient border for the highlighted pricing card. */
-@property --border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 26px; border-radius: 26px;
+  background: #0062cc; color: #fff; font-size: 17px; font-weight: 600; white-space: nowrap;
 }
-.animated-border { position: relative; }
-.animated-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--border-angle), transparent 0%, #0a84ff 25%, #7c3aed 50%, transparent 75%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: border-spin 5s linear infinite;
-  pointer-events: none;
+.btn:hover { background: #0052ad; }
+.btn.sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+/* The bar at the top: a glass capsule, like the app's tab bar. In the page's
+   flow and sticky, so no page has to leave room for it. */
+.bar-top { position: sticky; top: 16px; z-index: 50; margin: 16px auto 0; width: min(1136px, 100% - 48px); }
+.bar-top > div {
+  display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 20px; border-radius: 32px;
+  background: var(--glass); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px rgba(15, 23, 42, 0.1);
 }
-@keyframes border-spin { to { --border-angle: 360deg; } }
+.bar-top .home { margin-right: auto; }
+.bar-top .wide { display: flex; align-items: center; }
+.bar-top .wide > a { padding: 11px 12px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.bar-top .wide a:hover, .bar-top .wide a[aria-current] { color: var(--link); }
+.bar-top .wide select, .langs {
+  min-height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--text);
+  font: inherit; font-size: 15px; font-weight: 500; padding: 0 6px; cursor: pointer;
+}
+.bar-top .round { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 22px; cursor: pointer; }
+.bar-top .round:hover { background: var(--seg); }
+.bar-top .menu { display: none; background: var(--seg); }
+.bar-top .drop {
+  display: none; position: absolute; inset: calc(100% + 8px) 0 auto; padding: 12px 24px; border-radius: 28px;
+  background: var(--card); box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22); max-height: calc(100dvh - 110px); overflow-y: auto;
+}
+.bar-top .drop > a { display: block; padding: 14px 0; font-size: 20px; font-weight: 600; border-top: 1px solid var(--card-border); }
+.bar-top .drop > a:first-child { border-top: 0; }
+.bar-top .drop .set { display: flex; align-items: center; justify-content: space-between; padding: 10px 0 4px; border-top: 1px solid var(--card-border); }
+.bar-top .drop select { min-height: 44px; border: 0; border-radius: 22px; color: var(--text); background: var(--seg); padding: 0 14px; font-size: 16px; }
+.bar-top .drop .round { background: var(--seg); }
+@media (max-width: 1190px) {
+  .bar-top .wide { display: none; }
+  .bar-top .menu { display: grid; }
+  .bar-top .drop { display: block; }
+}
+@media (max-width: 640px) {
+  .bar-top { width: calc(100% - 24px); top: 10px; margin-top: 10px; }
+  .bar-top > div { gap: 6px; padding-left: 14px; }
+  .bar-top .btn { padding: 0 15px; }
+}
+@media (max-width: 379px) { .bar-top .btn { display: none; } }
+@media (max-width: 460px) { .bar-top .btn[data-lang="es"], .bar-top .btn[data-lang="ru"] { display: none; } }
+
+.foot { background: #0f172a; color: #fff; padding: 112px 0 40px; font-size: 16px; --zeta: #38bdf8; }
+.dark .foot { border-top: 1px solid var(--card-border); }
+.foot > div { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.foot h2 { max-width: 12em; font-size: 56px; line-height: 1.04; letter-spacing: -0.036em; font-weight: 700; text-wrap: balance; }
+.foot .go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 36px; }
+.foot .dim { color: #a8b3c4; }
+.foot .map { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; margin-top: 96px; padding-top: 48px; border-top: 1px solid #2b3850; }
+.foot .map b { display: block; margin-bottom: 6px; }
+.foot .map li a { display: block; padding: 8px 0; color: #d5dce7; }
+.foot a:not(.btn):hover { color: #fff; text-decoration: underline; }
+.foot .mail { display: inline-block; padding: 10px 0; color: #8cc4ff; }
+.foot .end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; margin-top: 56px; padding-top: 24px; border-top: 1px solid #2b3850; font-size: 14px; color: #a8b3c4; }
+.foot .end button { min-height: 44px; padding: 0 10px; cursor: pointer; }
+.foot .end button[aria-pressed="true"] { color: #fff; font-weight: 600; }
+@media (max-width: 1000px) {
+  .foot { padding-top: 96px; }
+  .foot h2 { font-size: 46px; }
+  .foot .map { grid-template-columns: repeat(3, 1fr); }
+  .foot .map > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .foot { padding-top: 80px; }
+  .foot > div { padding: 0 20px; }
+  .foot h2 { font-size: 38px; }
+  .foot .map { grid-template-columns: repeat(2, 1fr); margin-top: 64px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animated-border::before { animation: none; }
-  .drift, .drift-slow, .rise { animation: none; }
 }
-
-/* Hide scrollbars on horizontal swipe carousels while keeping scroll. */
-.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Keyboard navigation: a clear, brand-colored focus ring everywhere. */
 :focus-visible {
-  outline: 2px solid #0a84ff;
+  outline: 3px solid #0a84ff;
   outline-offset: 2px;
-  border-radius: 6px;
 }
 
 /* Gentle lift on hover for cards - desktop only (no sticky-hover on touch). */
@@ -167,10 +182,6 @@ body {
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .card-lift:hover {
-    transform: translateY(-4px);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card-lift:hover { transform: none; }
   }
 }

@@ -1,14 +1,17 @@
 import { SOCIAL } from "../lib/social";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Providers } from "../lib/providers";
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Apple devices use their own San Francisco, the app's font. Everyone else gets
+// Inter, its closest relative; without the preload Apple devices never fetch it.
+const inter = Inter({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 
 export const metadata = {
@@ -88,12 +91,12 @@ const themeScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className={jakarta.className}>
+      <body>
         <Providers>{children}</Providers>
         <Analytics />
       </body>

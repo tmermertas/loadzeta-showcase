@@ -80,7 +80,7 @@ export function Providers({ children }) {
     });
   }, []);
 
-  // Nested-key translator: t("hero.title1"). Falls back to English, then the key.
+  // Nested-key translator: t("calc.title"). Falls back to English, then the key.
   const t = useCallback(
     (path) => {
       const dig = (obj) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);

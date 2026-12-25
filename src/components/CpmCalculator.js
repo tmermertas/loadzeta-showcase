@@ -2,8 +2,7 @@
 
 import { useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { Calculator, Fuel, Wrench, Building2, TrendingUp } from "lucide-react";
-import { FadeIn } from "./motion";
+import { Fuel, Wrench, Building2, TrendingUp } from "lucide-react";
 import PageHero from "./PageHero";
 import GuideCta from "./GuideCta";
 import { useI18n } from "../lib/providers";
@@ -87,19 +86,18 @@ export default function CpmCalculator() {
 
   return (
     <>
-      <PageHero icon={Calculator} eyebrow="LoadZeta · Free tool" title={t("calc.title")} sub={t("calc.sub")} overlap />
+      <PageHero title={t("calc.title")} sub={t("calc.sub")} width="max-w-5xl" />
 
-      {/* The calculator rides up onto the stage. */}
-      <section className="relative z-10 -mt-24 pb-16 sm:-mt-28 sm:pb-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <section className="pb-16 sm:pb-24">
+        <div className="mx-auto max-w-5xl px-5 sm:px-6">
           <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,390px)] lg:items-start lg:gap-8">
             {/* Inputs */}
-            <FadeIn>
-              <div className="rounded-[1.75rem] border border-[var(--card-border)] bg-[var(--bg)] p-6 shadow-[0_24px_70px_rgba(3,7,18,0.18)] sm:p-8">
+            <div>
+              <div className="rounded-[1.75rem] border border-[var(--card-border)] bg-[var(--card)] p-6 sm:p-8">
                 <Field label={t("calc.monthlyMiles")} value={miles} onChange={withUse(setMiles)} step="100" />
 
-                <div className="mb-3 mt-7 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                  <Building2 size={14} className="text-brand" /> {t("calc.fixedHeading")}
+                <div className="mb-3 mt-7 flex items-center gap-2 text-[15px] font-semibold text-[var(--text-muted)]">
+                  <Building2 size={14} className="text-[var(--link)]" /> {t("calc.fixedHeading")}
                 </div>
                 <div className="grid gap-4 sm:grid-cols-3">
                   <Field label={t("calc.truckPayment")} value={truck} onChange={withUse(setTruck)} prefix="$" step="50" />
@@ -107,8 +105,8 @@ export default function CpmCalculator() {
                   <Field label={t("calc.otherFixed")} value={otherFixed} onChange={withUse(setOtherFixed)} prefix="$" step="50" />
                 </div>
 
-                <div className="mb-3 mt-7 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                  <Fuel size={14} className="text-brand" /> {t("calc.varHeading")}
+                <div className="mb-3 mt-7 flex items-center gap-2 text-[15px] font-semibold text-[var(--text-muted)]">
+                  <Fuel size={14} className="text-[var(--link)]" /> {t("calc.varHeading")}
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label={t("calc.fuelPrice")} value={fuel} onChange={withUse(setFuel)} prefix="$" step="0.05" />
@@ -119,19 +117,17 @@ export default function CpmCalculator() {
 
                 <p className="mt-7 text-xs text-[var(--text-muted)]">{t("calc.disclaimer")}</p>
               </div>
-            </FadeIn>
+            </div>
 
-            {/* Results: a stage of their own, so the answer is the loudest thing on the page. */}
-            <FadeIn delay={0.1}>
-              <div className="stage rounded-[1.75rem] p-6 shadow-[0_24px_70px_rgba(3,7,18,0.3)] ring-1 ring-white/10 sm:p-7">
-                <div className="glow -right-20 -top-24 h-64 w-64 bg-brand opacity-35" aria-hidden="true" />
-                <div className="glow -bottom-28 -left-20 h-64 w-64 bg-[#30d158] opacity-15" aria-hidden="true" />
+            {/* Results on the dark panel, so the answer is the loudest thing on the page. */}
+            <div>
+              <div className="stage rounded-[1.75rem] p-6 sm:p-7">
 
-                <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/50">{t("calc.results")}</div>
+                <div className="text-[15px] font-semibold text-[var(--stage-muted)]">{t("calc.results")}</div>
 
                 <div className="mt-4">
                   <div className="text-sm font-semibold text-[var(--stage-muted)]">{t("calc.totalCpm")}</div>
-                  <div className="mt-1 bg-gradient-to-r from-[#5ac8fa] to-[#7c8cff] bg-clip-text text-6xl font-extrabold leading-none tracking-[-0.03em] text-transparent tabular-nums">
+                  <div className="mt-1 text-6xl font-bold leading-none tracking-[-0.03em] text-white tabular-nums">
                     {cpm(totalCpm)}
                   </div>
                 </div>
@@ -140,9 +136,9 @@ export default function CpmCalculator() {
                 <div className="chip mt-5 rounded-2xl p-4">
                   <div className="flex items-end justify-between gap-3">
                     <div className="text-sm font-semibold text-[var(--stage-muted)]">{t("calc.loadedCpm")}</div>
-                    <div className="text-3xl font-extrabold leading-none tracking-tight text-[#7ee2a0] tabular-nums">{cpm(loadedCpm)}</div>
+                    <div className="text-3xl font-bold leading-none tracking-tight text-[#7ee2a0] tabular-nums">{cpm(loadedCpm)}</div>
                   </div>
-                  <div className="mt-2 text-xs text-white/55">
+                  <div className="mt-2 text-xs text-[var(--stage-muted)]">
                     {/* t() takes a path only - no interpolation in this repo -
                         so the one placeholder is substituted here. */}
                     {t("calc.loadedCpmNote").replace("{pct}", deadheadPct)}
@@ -163,18 +159,18 @@ export default function CpmCalculator() {
                     <span className="flex items-center gap-2.5 text-[var(--stage-muted)]">
                       <TrendingUp size={15} className="text-[#7ee2a0]" /> {t("calc.breakEven")}
                     </span>
-                    <span className="text-base font-extrabold text-[#7ee2a0] tabular-nums">{money(breakEven)}</span>
+                    <span className="text-base font-bold text-[#7ee2a0] tabular-nums">{money(breakEven)}</span>
                   </div>
                 </div>
 
-                <p className="mt-5 border-t border-[var(--stage-line)] pt-4 text-xs leading-relaxed text-white/55">{t("calc.hint")}</p>
+                <p className="mt-5 border-t border-[var(--stage-line)] pt-4 text-xs leading-relaxed text-[var(--stage-muted)]">{t("calc.hint")}</p>
               </div>
-            </FadeIn>
+            </div>
           </div>
 
-          <FadeIn>
+          <div>
             <GuideCta location="calculator" tone="light" className="mt-8 sm:mt-10" />
-          </FadeIn>
+          </div>
         </div>
       </section>
     </>
