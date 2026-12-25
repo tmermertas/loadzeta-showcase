@@ -16,7 +16,7 @@ const SUPPORT_EMAIL = "support@loadzeta.com";
 
 // The closing call to action, the site map and the legal line.
 export default function Footer() {
-  const { t, lang, setLang, langs, appUrl } = useI18n();
+  const { t, lang, setLang, langs, startUrl } = useI18n();
   const c = homeCopy[lang] || homeCopy.en;
   const isHome = splitLangPath(usePathname()).rest === "/";
   const anchor = (a) => (isHome ? a : `${localePath(lang, "/")}${a}`);
@@ -44,7 +44,7 @@ export default function Footer() {
       <div>
         <h2>{c.footTitle}</h2>
         <div className="go">
-          <a className="btn" href={appUrl} onClick={() => track("cta_click", { location: "footer" })}>{c.start}</a>
+          <a className="btn" href={startUrl} onClick={() => track("cta_click", { location: "footer" })}>{c.start}</a>
           <StoreBadges location="footer_cta" />
         </div>
 
