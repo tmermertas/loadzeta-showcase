@@ -44,6 +44,7 @@ export function Providers({ children }) {
   const [theme, setThemeState] = useState("light");
   const [mounted, setMounted] = useState(false);
   const [refCode, setRefCode] = useState(null);
+  const [linkSrc, setLinkSrc] = useState(null);
   const [storeUrl, setStoreUrl] = useState(null);
 
   useEffect(() => {
@@ -62,6 +63,12 @@ export function Providers({ children }) {
       const fromUrl = new URLSearchParams(window.location.search).get("ref");
       if (fromUrl) localStorage.setItem("lz_ref", fromUrl);
       setRefCode(fromUrl || localStorage.getItem("lz_ref"));
+      // Our own link codes (?src=fb-group): the sign-up on loadzeta.app stores
+      // which of our posts the driver came from. Same rule as the app's
+      // signupSource.js; anything else in the address is ignored.
+      const src = (new URLSearchParams(window.location.search).get("src") || "").trim().toLowerCase();
+      if (/^[a-z0-9_-]{1,32}$/.test(src)) localStorage.setItem("lz_src", src);
+      setLinkSrc(localStorage.getItem("lz_src"));
     } catch {}
     setStoreUrl(detectStore());
     setMounted(true);
@@ -104,11 +111,12 @@ export function Providers({ children }) {
   );
 
   // Every link to the web app goes through this so the visitor's context survives the
-  // .com → .app hop (different origins, no shared storage): referral code,
+  // .com → .app hop (different origins, no shared storage): referral code, link code,
   // current language, and current theme. The app reads these at startup.
   const appUrl = (() => {
     const params = new URLSearchParams();
     if (refCode) params.set("ref", refCode);
+    if (linkSrc) params.set("src", linkSrc);
     params.set("lang", lang);
     params.set("theme", theme);
     return `${APP_URL}/?${params.toString()}`;

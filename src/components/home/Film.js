@@ -39,12 +39,12 @@ export default function Film({ copy }) {
             <>
               <div className="top">Load Zeta bot</div>
               <div className="talk">
-                <div className="b me"><span><DocIcon width="100%" /></span><div><b>LS-3312460.pdf</b><br />Rate confirmation</div></div>
+                <div className="b me"><span><DocIcon width="100%" /></span><div><b>BH-3312460.pdf</b><br />Rate confirmation</div></div>
                 {scene === 1 && <div className="b">Reading the document…</div>}
                 {scene >= 2 && (
                   <div className="b">
                     <b>Rate confirmation read</b><br /><br />
-                    Load #: LS-3312460<br />Broker: Landstar<br />Pickup: Atlanta, GA<br />Delivery: Dallas, TX<br />Miles: 780<br />Rate: $2,850.00<br /><br />
+                    Load #: BH-3312460<br />Broker: Bluehollow Freight<br />Pickup: Atlanta, GA<br />Delivery: Dallas, TX<br />Miles: 780<br />Rate: $2,850.00<br /><br />
                     Save this load?
                   </div>
                 )}
