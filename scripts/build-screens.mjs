@@ -2,7 +2,7 @@
 // imports (src/assets/screens/). The captures live in the app repo next to the
 // store screenshots, so the site and the store page show the same build:
 //
-//   node scripts/build-screens.mjs ../load-zeta/appstore-raw/screens-1.0.15
+//   node scripts/build-screens.mjs ../load-zeta/appstore-raw/screens-1.0.16
 //
 // iPhone captures are 1206x2622, kept at 960px wide (a 320px frame at 3x);
 // iPad captures are 2752x2064, kept at 2000px.
@@ -10,7 +10,7 @@ import sharp from "sharp";
 import path from "node:path";
 import fs from "node:fs";
 
-const src = path.resolve(process.argv[2] || "../load-zeta/appstore-raw/screens-1.0.15");
+const src = path.resolve(process.argv[2] || "../load-zeta/appstore-raw/screens-1.0.16");
 const out = path.resolve("src/assets/screens");
 fs.mkdirSync(out, { recursive: true });
 

@@ -16,10 +16,10 @@ export default function Statement() {
           <div><span className="q">Payday</span><br /><b>Fri, Jan 8, 2027</b></div>
         </div>
         <table>
-          <thead><tr><th scope="col" style={{ width: "17%" }}>Pickup</th><th scope="col" style={{ width: "19%" }}>Broker</th><th scope="col" style={{ width: "20%" }}>Route</th><th scope="col" className="n" style={{ width: "22%" }}>Gross</th><th scope="col" style={{ width: "22%" }}>Your pay</th></tr></thead>
+          <thead><tr><th scope="col" style={{ width: "16%" }}>Pickup</th><th scope="col" style={{ width: "23%" }}>Broker</th><th scope="col" style={{ width: "19%" }}>Route</th><th scope="col" className="n" style={{ width: "21%" }}>Gross</th><th scope="col" style={{ width: "21%" }}>Your pay</th></tr></thead>
           <tbody>
-            <tr><td>Dec 20</td><td>Landstar</td><td>TN to GA</td><td className="n">$1,050.00</td><td>$924.00</td></tr>
-            <tr><td>Dec 23</td><td>Landstar</td><td>GA to TX</td><td className="n">$2,850.00</td><td>$2,508.00</td></tr>
+            <tr><td>Dec 20</td><td>Fernwick Logistics</td><td>TN to GA</td><td className="n">$1,050.00</td><td>$924.00</td></tr>
+            <tr><td>Dec 23</td><td>Bluehollow Freight</td><td>GA to TX</td><td className="n">$2,850.00</td><td>$2,508.00</td></tr>
           </tbody>
         </table>
         <table>

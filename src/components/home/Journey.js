@@ -9,10 +9,10 @@ import owed from "../../assets/screens/outstanding.webp";
 const SHOTS = [null, detail, week, owed];
 
 function Chat() {
-  const rows = [["Load #", "LS-3312460"], ["Broker", "Landstar"], ["Pickup", "Atlanta, GA"], ["Delivery", "Dallas, TX"], ["Miles", "780"], ["Rate", "$2,850.00"]];
+  const rows = [["Load #", "BH-3312460"], ["Broker", "Bluehollow Freight"], ["Pickup", "Atlanta, GA"], ["Delivery", "Dallas, TX"], ["Miles", "780"], ["Rate", "$2,850.00"]];
   return (
     <div className="view chat" lang="en">
-      <div className="msg me"><DocIcon width={26} /><div><b>LS-3312460.pdf</b><br />Rate confirmation</div></div>
+      <div className="msg me"><DocIcon width={26} /><div><b>BH-3312460.pdf</b><br />Rate confirmation</div></div>
       <div className="msg bot">
         <b>Rate confirmation read</b>
         <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
