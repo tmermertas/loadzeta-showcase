@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { track } from "@vercel/analytics";
-import { translations, LANGS, APP_URL, APP_STORE_URL, GOOGLE_PLAY_URL } from "./translations";
+import { translations, LANGS, APP_URL, OPEN_APP_URL } from "./translations";
 import { localePath, splitLangPath, isLocalizedRoute } from "./locale";
 
 const Ctx = createContext(null);
@@ -26,13 +26,11 @@ function detectLang() {
   return translations[nav] ? nav : "en";
 }
 
-// The store for this device, or null on a computer. iPadOS Safari calls itself
-// a Mac; the touch points tell it apart.
-function detectStore() {
+// A phone or tablet our apps run on. iPadOS Safari calls itself a Mac; the
+// touch points tell it apart.
+function detectPhone() {
   const ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return APP_STORE_URL;
-  if (/Android/.test(ua)) return GOOGLE_PLAY_URL;
-  return null;
+  return /iPhone|iPad|iPod|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
 
 export function Providers({ children }) {
@@ -45,7 +43,7 @@ export function Providers({ children }) {
   const [mounted, setMounted] = useState(false);
   const [refCode, setRefCode] = useState(null);
   const [linkSrc, setLinkSrc] = useState(null);
-  const [storeUrl, setStoreUrl] = useState(null);
+  const [onPhone, setOnPhone] = useState(false);
 
   useEffect(() => {
     if (pathLang) {
@@ -70,7 +68,7 @@ export function Providers({ children }) {
       if (/^[a-z0-9_-]{1,32}$/.test(src)) localStorage.setItem("lz_src", src);
       setLinkSrc(localStorage.getItem("lz_src"));
     } catch {}
-    setStoreUrl(detectStore());
+    setOnPhone(detectPhone());
     setMounted(true);
   }, [pathLang]);
 
@@ -122,14 +120,14 @@ export function Providers({ children }) {
     return `${APP_URL}/?${params.toString()}`;
   })();
 
-  // Phones and tablets go to the app's store page, which shows "Open" when the
-  // app is installed. An invited visitor signs up on the web: the stores drop
+  // On phones and tablets the buttons open the installed app, or its store page
+  // when it is missing. An invited visitor signs up on the web: the stores drop
   // the referral code, and the friend would lose the reward.
-  const loginUrl = storeUrl || appUrl;
+  const loginUrl = onPhone ? OPEN_APP_URL : appUrl;
   const startUrl = refCode ? appUrl : loginUrl;
 
   return (
-    <Ctx.Provider value={{ lang, setLang, theme, toggleTheme, t, mounted, langs: LANGS, appUrl, startUrl, loginUrl, onPhone: !!storeUrl }}>
+    <Ctx.Provider value={{ lang, setLang, theme, toggleTheme, t, mounted, langs: LANGS, appUrl, startUrl, loginUrl, onPhone }}>
       {children}
     </Ctx.Provider>
   );
