@@ -12,6 +12,9 @@ export const APP_URL = "https://loadzeta.app";
 export const APP_STORE_URL = "https://apps.apple.com/us/app/load-zeta/id6798843515";
 // The Android app went live on Google Play (United States) on 12 Dec 2026.
 export const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.loadzeta.android";
+// The one address the installed apps take over (universal link / App Link, from
+// version 1.0.16). Without the app the page there forwards to the device's store.
+export const OPEN_APP_URL = "https://loadzeta.app/open.html";
 
 export const LANGS = [
   { code: "en", label: "English", flag: "🇺🇸" },
